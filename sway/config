@@ -1,0 +1,104 @@
+
+set $cursor_theme Banana
+set $cursor_size 32
+
+seat * xcursor_theme $cursor_theme $cursor_size
+
+corner_radius 2
+blur enable
+blur_passes 2
+blur_radius 10
+
+set $opacity 0.89
+for_window [class=".*"] opacity $opacity
+for_window [app_id=".*"] opacity $opacity
+
+exec swaybg -i /home/jay/Pictures/wallpaper.jpg -m fill
+
+# desktop
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 5
+
+# class          border  backgr. text    flag    child_border
+client.focused   #6C71C4 #6C71C4 #FDF6E3 #6C71C4 #6C71C4
+client.unfocused #586E75 #586E75 #FDF6E3 #586E75 #586E75
+client.urgent    #DC322F #DC322F #FDF6E3 #DC322F #DC322F 
+
+### Variables
+set $mod Mod4
+set $term ghostty
+set $menu rofi -show drun
+set $browser brave
+set $aseprite /home/jay/aseprite/build/bin/aseprite
+### Basics
+bindsym $mod+Return exec $term
+bindsym $mod+q kill
+bindsym $mod+SPACE exec $menu
+bindsym $mod+b exec $browser
+bindsym $mod+k exec $aseprite
+
+# Arrow keys also work
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+### Move windows
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+### Workspaces
+set $ws1 "1"
+set $ws2 "2" 
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+### Reload / Exit
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaymsg exit
+
+# Volume up
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+
+# Volume down
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+
+# Mute / unmute
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
